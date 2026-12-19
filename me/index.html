@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sky | WiseWizard</title>
+<meta name="theme-color" content="#17171B">
+<script>
+// Day or night: this device's last choice, else its own setting. Runs before the first paint.
+(function(){var t;try{t=localStorage.getItem('sky_theme')}catch(e){}if(t!=='day'&&t!=='night')t=matchMedia('(prefers-color-scheme: light)').matches?'day':'night';document.documentElement.dataset.theme=t})();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2317171B'/%3E%3Cpath d='M50 14l8 28 28 8-28 8-8 28-8-28-28-8 28-8z' fill='%23F4C542'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@600;700&family=Poppins:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="me.css">
+</head>
+<body>
+<header class="me-top"><a class="me-brand" href="/">Wise<span>Wizard</span></a><div class="me-right"><button type="button" class="me-btn me-quiet" id="me-theme"></button><div id="me-who"></div></div></header>
+<main id="me"><p class="me-note">Loading…</p></main>
+<noscript><p class="me-note">This page needs JavaScript.</p></noscript>
+<script src="vendor/supabase.js"></script>
+<script src="/portal/config.js"></script>
+<script src="me.js"></script>
+</body>
+</html>

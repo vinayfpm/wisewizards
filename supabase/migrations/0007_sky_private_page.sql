@@ -1,0 +1,7 @@
+-- 0007 Private page at /me ("Sky"). Applied via Supabase MCP on 2026-12-19 as sky_private_page.
+--   private.sky_owner: one row naming the only account that may open the page.
+--   private.is_sky_owner(): true for that account, and only while it holds the manager role.
+--   public.sky_files (words that fill the @@n@@ placeholders in /me), public.sky_snapshots (calendar, inbox, brief):
+--     the owner can read them; only the twice-daily refresh writes them.
+--   public.sky_rows (lists edited on the page): the owner can read and write.
+--   Row-level security is on for all three; anonymous visitors have no access at all.

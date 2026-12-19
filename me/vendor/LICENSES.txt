@@ -1,0 +1,3 @@
+Third-party libraries, unmodified:
+- @supabase/supabase-js 2.45.4 (MIT) - supabase.js, 591.supabase.js
+- D3 7 (ISC, Copyright Mike Bostock) - d3.min.js

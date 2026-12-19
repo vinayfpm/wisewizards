@@ -1,0 +1,175 @@
+<div class="vk">
+  
+  <nav class="vk-tabs" role="tablist" aria-label="Sections"><button type="button" role="tab" class="vk-tab" id="tab-today" data-tab="today" aria-controls="today" aria-selected="true" tabindex="0">Sky</button><button type="button" role="tab" class="vk-tab" id="tab-overview" data-tab="overview" aria-controls="overview" aria-selected="false" tabindex="-1">Overview</button><button type="button" role="tab" class="vk-tab" id="tab-calendar" data-tab="calendar" aria-controls="calendar" aria-selected="false" tabindex="-1">Calendar</button><button type="button" role="tab" class="vk-tab" id="tab-canvas" data-tab="canvas" aria-controls="canvas" aria-selected="false" tabindex="-1">All engagements</button><button type="button" role="tab" class="vk-tab" id="tab-@@23@@" data-tab="@@23@@" aria-controls="@@23@@" aria-selected="false" tabindex="-1" style="--k:var(--c-@@23@@);--kd:var(--d-@@23@@)">@@22@@</button><button type="button" role="tab" class="vk-tab" id="tab-@@14@@" data-tab="@@14@@" aria-controls="@@14@@" aria-selected="false" tabindex="-1" style="--k:var(--c-@@14@@);--kd:var(--d-@@14@@)">@@13@@</button><button type="button" role="tab" class="vk-tab" id="tab-research" data-tab="research" aria-controls="research" aria-selected="false" tabindex="-1" style="--k:var(--c-research);--kd:var(--d-research)">Research</button><button type="button" role="tab" class="vk-tab" id="tab-personal" data-tab="personal" aria-controls="personal" aria-selected="false" tabindex="-1" style="--k:var(--c-personal);--kd:var(--d-personal)">Personal and interests</button></nav>
+<section class="vk-page" role="tabpanel" id="today" aria-labelledby="tab-today">
+<div class="sky-deck"><div><p class="sky-label" data-draw="skyDate">—</p><h1 class="sky-hello">Welcome, <em>Professor</em></h1><div class="sky-q sky-morning" data-draw="quoteMorning"></div></div><div class="sky-dial" data-draw="dial"></div></div>
+<div class="sky-pair"><section class="vk-card sky-q" data-draw="quoteStrategy"></section><section class="vk-card sky-q" data-draw="quoteLead"></section></div>
+<section class="vk-card" aria-label="Ask Sky"><form class="sky-bar" id="sky-form"><input id="sky-input" autocomplete="off" aria-label="Ask Sky" placeholder="Ask Sky: what’s due this week?"><button class="sky-btn" type="submit">Ask</button><button class="sky-btn sky-ghost" type="button" id="sky-mic">Speak</button></form><div class="sky-chips"><button type="button" class="sky-chip">What's next?</button><button type="button" class="sky-chip">Due this week</button><button type="button" class="sky-chip">When am I free?</button><button type="button" class="sky-chip">Which papers need me?</button><button type="button" class="sky-chip">Tomorrow</button></div><div id="sky-answer" aria-live="polite" hidden></div></section>
+<section class="vk-card"><div class="sky-top"><h2 class="vk-h">Sky’s briefing</h2><button class="sky-btn sky-ghost" type="button" id="sky-say" aria-pressed="false">Read it to me</button></div><div class="sky-brief" data-draw="brief"></div></section>
+<section class="vk-card"><h2 class="vk-h">Your questions for Sky</h2><ul class="sky-asks" data-draw="asks"></ul></section>
+<section class="vk-card" id="agenda-card" data-embeddable>
+<h2 class="vk-h">Today and tomorrow</h2>
+<p class="vk-sub">Tick an item off when it’s done.</p>
+<div class="vk-two" id="today-list" data-draw="today" data-source="events done"></div><p class="vk-note vk-unsaved-tick" hidden>That tick wasn’t saved. Try again.</p>
+</section>
+</section>
+<section class="vk-page" role="tabpanel" id="overview" aria-labelledby="tab-overview" hidden>
+<div class="vk-tiles" id="tiles" data-draw="tiles" data-source="byCategory"></div>
+<div class="vk-nums" id="kpis"><article class="vk-num" style="--k:var(--c-@@14@@)"><p>Calendar deadlines, next 14 days</p><p class="n"><span data-draw="dl14" data-source="kpis" data-field="deadlines14" data-row="0">—</span></p></article><article class="vk-num" style="--k:var(--c-@@23@@)"><p>Hours booked in the next 7 days</p><p class="n"><span data-draw="hours7" data-source="kpis" data-field="hours7" data-row="0">—</span> h</p></article><article class="vk-num" style="--k:var(--c-research)"><p>Papers and reviews in progress</p><p class="n"><span data-draw="papersActive" data-source="journalKpi" data-field="active" data-row="0">—</span></p></article><article class="vk-num" style="--k:var(--c-interests)"><p>Papers and reviews due in 14 days</p><p class="n"><span data-draw="papersDue" data-source="journalKpi" data-field="dueSoon" data-row="0">—</span></p></article></div>
+
+<div class="vk-grid">
+<section class="vk-card" id="donut-card" data-embeddable>
+<h2 class="vk-h">Where your engagements sit</h2>
+<p class="vk-sub">Open engagements by category.</p>
+<div class="vk-chart" id="donut" data-draw="donut" data-source="byCategory"></div><ul class="vk-legend"><li><span class="vk-sw" style="background:var(--c-@@23@@)"></span>@@22@@</li><li><span class="vk-sw" style="background:var(--c-@@14@@)"></span>@@13@@</li><li><span class="vk-sw" style="background:var(--c-research)"></span>Research</li><li><span class="vk-sw" style="background:var(--c-personal)"></span>Personal</li><li><span class="vk-sw" style="background:var(--c-interests)"></span>Interests</li></ul>
+</section>
+<section class="vk-card" id="load-card" data-embeddable>
+<h2 class="vk-h">Booked hours per week</h2>
+<p class="vk-sub">Timed calendar items for ten weeks, Monday to Sunday.</p>
+<div class="vk-chart" id="load" data-draw="load" data-source="weekly" style="min-height:320px"></div><ul class="vk-legend"><li><span class="vk-sw" style="background:var(--c-@@23@@)"></span>@@22@@</li><li><span class="vk-sw" style="background:var(--c-@@14@@)"></span>@@13@@</li><li><span class="vk-sw" style="background:var(--c-research)"></span>Research</li><li><span class="vk-sw" style="background:var(--c-personal)"></span>Personal</li><li><span class="vk-sw" style="background:var(--c-interests)"></span>Interests</li></ul>
+</section>
+<section class="vk-card vk-card-wide" id="runway-card" data-embeddable>
+<h2 class="vk-h">Countdown to each deadline</h2>
+<p class="vk-sub">The next five weeks, from your calendar and saved milestones. Colour shows the category.</p>
+<div class="vk-chart" id="runway" data-draw="runway" data-source="events milestones done"></div>
+</section>
+<section class="vk-card" id="treemap-card" data-embeddable>
+<h2 class="vk-h">Where your booked hours go</h2>
+<p class="vk-sub">The next 60 days. A bigger block means more hours.</p>
+<div class="vk-chart" id="treemap" data-draw="treemap" data-source="hoursBy" style="min-height:320px"></div>
+</section>
+<section class="vk-card" id="heat-card" data-embeddable>
+<h2 class="vk-h">Busy days</h2>
+<p class="vk-sub">Twelve weeks. A stronger colour means more hours, a red dot is a deadline and grey is leave. Select a day to open it.</p>
+<div class="vk-chart" id="heat" data-draw="heat" data-source="events"></div>
+</section>
+<section class="vk-card" id="paperdots-card" data-embeddable>
+<h2 class="vk-h">Papers and reviews by stage</h2>
+<p class="vk-sub">One dot is one paper. A red ring means it is due within 14 days.</p>
+<div class="vk-chart" id="paperdots" data-draw="paperdots" data-source="journals"></div>
+</section>
+<section class="vk-card" id="@@24@@-card" data-embeddable>
+<h2 class="vk-h">@@20@@ classes delivered</h2>
+<p class="vk-sub">Classes on the calendar before today count as delivered.</p>
+<div class="vk-rings" id="@@24@@" data-draw="@@24@@" data-source="@@24@@"></div>
+</section>
+</div>
+</section>
+<section class="vk-page" role="tabpanel" id="calendar" aria-labelledby="tab-calendar" hidden>
+<section class="vk-card" id="calendar-card" data-embeddable>
+<div class="vk-bar"><span class="vk-calt" data-draw="calTitle">—</span><button type="button" class="vk-view" data-view="week" aria-pressed="true">7 days</button><button type="button" class="vk-view" data-view="day" aria-pressed="false">Day</button><button type="button" class="vk-move" data-move="-1" aria-label="Earlier">‹ Back</button><button type="button" class="vk-move" data-move="0">Today</button><button type="button" class="vk-move" data-move="1" aria-label="Later">Next ›</button></div>
+<div class="vk-bar" role="group" aria-label="Show categories"><button type="button" class="vk-filter" data-cat="@@22@@" aria-pressed="true" style="--kd:var(--d-@@23@@)">@@22@@</button><button type="button" class="vk-filter" data-cat="@@13@@" aria-pressed="true" style="--kd:var(--d-@@14@@)">@@13@@</button><button type="button" class="vk-filter" data-cat="Research" aria-pressed="true" style="--kd:var(--d-research)">Research</button><button type="button" class="vk-filter" data-cat="Personal" aria-pressed="true" style="--kd:var(--d-personal)">Personal</button><button type="button" class="vk-filter" data-cat="Interests" aria-pressed="true" style="--kd:var(--d-interests)">Interests</button></div>
+<p class="vk-sub">⚑ is a deadline. ◆ is a milestone saved with an engagement, not a calendar item. The red line is the time now.</p>
+<div class="vk-calwrap" id="cal" data-draw="cal" data-source="events milestones done"></div><p class="vk-note vk-unsaved-tick" hidden>That tick wasn’t saved. Try again.</p></section>
+</section>
+<section class="vk-page" role="tabpanel" id="canvas" aria-labelledby="tab-canvas" hidden>
+<div class="vk-bar" role="group" aria-label="Show categories"><button type="button" class="vk-filter" data-cat="@@22@@" aria-pressed="true" style="--kd:var(--d-@@23@@)">@@22@@</button><button type="button" class="vk-filter" data-cat="@@13@@" aria-pressed="true" style="--kd:var(--d-@@14@@)">@@13@@</button><button type="button" class="vk-filter" data-cat="Research" aria-pressed="true" style="--kd:var(--d-research)">Research</button><button type="button" class="vk-filter" data-cat="Personal" aria-pressed="true" style="--kd:var(--d-personal)">Personal</button><button type="button" class="vk-filter" data-cat="Interests" aria-pressed="true" style="--kd:var(--d-interests)">Interests</button></div>
+<section class="vk-card" id="timeline-card" data-embeddable>
+<h2 class="vk-h">Every dated engagement, 13 weeks</h2>
+<p class="vk-sub">Bars are calendar items, diamonds are deadlines and rings are saved milestones. The red line is today.</p>
+<div class="vk-chart" id="timeline" data-draw="gantt" data-source="engagements events milestones"></div>
+</section>
+<div class="vk-boards" id="board-all" data-draw="board" data-source="board journals"></div><p class="vk-note vk-unsaved-eng" hidden>That change wasn’t saved. Try again.</p>
+<details class="vk-card" id="eng-add"><summary>Add or update an engagement</summary><form class="vk-form" id="eng-form" style="margin-top:12px"><label>Engagement<input name="title" required maxlength="120" placeholder="Same name updates that card"></label><label>Category<select name="cat" class="dash-select"><option>@@22@@</option><option>@@13@@</option><option>Research</option><option>Personal</option><option>Interests</option></select></label><label>Status<select name="status" class="dash-select"><option>Active</option><option>Waiting</option><option>Planning</option><option>Check status</option><option>Done</option></select></label><label>Next step<input name="next" maxlength="200"></label><label>With<input name="withWhom" maxlength="80"></label><label>Date of the next step<input name="due" type="date" min="2020-01-01" max="2035-12-31"></label><button class="vk-btn" type="submit">Save engagement</button></form></details>
+</section>
+<section class="vk-page" role="tabpanel" id="@@23@@" aria-labelledby="tab-@@23@@" hidden>
+<div class="vk-boards" id="board-@@23@@" data-draw="board" data-cat="@@22@@" data-source="board"></div><p class="vk-note vk-unsaved-eng" hidden>That change wasn’t saved. Try again.</p>
+<div class="vk-grid">
+<section class="vk-card" id="up-@@23@@" data-embeddable>
+<h2 class="vk-h">Coming up at @@22@@</h2>
+<p class="vk-sub">Up to ten items from your calendar.</p>
+<div class="vk-list" id="upcoming-@@23@@" data-draw="upcoming" data-cat="@@22@@" data-source="events done"></div><p class="vk-note vk-unsaved-tick" hidden>That tick wasn’t saved. Try again.</p>
+</section>
+<section class="vk-card" id="inbox-card" data-embeddable>
+<h2 class="vk-h">Where your @@21@@ inbox comes from</h2>
+<p class="vk-sub">Inbox threads from the last 7 days, without Promotions and Social. Mass forwards are @@21@@ mail sent to 10 or more people.</p>
+<div class="vk-chart" id="mailmix" data-draw="mailmix" data-source="mailmix" style="min-height:200px"></div>
+<h3 class="vk-day-h" id="needsyou-h">From colleagues, journals and partners</h3>
+<ul class="vk-list vk-mail" id="needsyou" data-draw="needsyou" data-source="needsyou"></ul>
+</section>
+</div>
+</section>
+<section class="vk-page" role="tabpanel" id="@@14@@" aria-labelledby="tab-@@14@@" hidden>
+<div class="vk-boards" id="board-@@14@@" data-draw="board" data-cat="@@13@@" data-source="board"></div><p class="vk-note vk-unsaved-eng" hidden>That change wasn’t saved. Try again.</p>
+<div class="vk-grid">
+<section class="vk-card" id="up-@@14@@" data-embeddable>
+<h2 class="vk-h">Coming up: @@13@@</h2>
+<p class="vk-sub">Up to ten items from your calendar.</p>
+<div class="vk-list" id="upcoming-@@14@@" data-draw="upcoming" data-cat="@@13@@" data-source="events done"></div><p class="vk-note vk-unsaved-tick" hidden>That tick wasn’t saved. Try again.</p>
+</section>
+<section class="vk-card" id="@@24@@-card-2" data-embeddable>
+<h2 class="vk-h">@@20@@ classes delivered</h2>
+<p class="vk-sub">Classes on the calendar before today count as delivered.</p>
+<div class="vk-rings" data-draw="@@24@@" data-source="@@24@@"></div>
+</section>
+</div>
+</section>
+<section class="vk-page" role="tabpanel" id="research" aria-labelledby="tab-research" hidden>
+<div class="vk-boards" id="board-research" data-draw="board" data-cat="Research" data-source="board"></div><p class="vk-note vk-unsaved-eng" hidden>That change wasn’t saved. Try again.</p>
+<section class="vk-card vk-card-wide" id="journal-card" data-embeddable>
+      <h2 class="vk-h">Journal submissions: progress, what's due and with what</h2>
+      <p class="vk-sub">Papers that need you come first. Change a stage in its row as things move; moving a paper on from “Revision due” or “Review to write” clears its due date. Only you can see these rows.</p>
+      <ul class="vk-stages" id="journal-stages" data-draw="jstages" data-source="journalStages"></ul>
+      <div class="vk-tablewrap">
+        <table class="vk-table vk-jt" id="journal-table" data-source="journals" data-row-key="id">
+          <thead><tr><th>Paper and journal</th><th>Stage</th><th data-field="due">Due</th><th data-field="needed">What to send or do</th><th>With, and latest news</th></tr></thead>
+          <tbody data-draw="journals"></tbody>
+        </table>
+      </div>
+      <p class="vk-note" id="journal-unsaved" hidden>That change wasn’t saved. Try again.</p>
+      <details id="journal-add">
+        <summary>Add or update a paper</summary>
+        <form class="vk-form" id="journal-form" style="margin-top:var(--cds-gap-sm)">
+          <label>Paper title<input name="title" required maxlength="220" placeholder="Same title updates that row"></label>
+          <label>Journal<input name="journal" maxlength="100"></label>
+          <label>Manuscript ID<input name="ref" maxlength="40"></label>
+          <label>Stage<select name="stage" class="dash-select"><option>In preparation</option><option>Under review</option><option>Revision due</option><option>New data needed</option><option>Accepted</option><option>Published</option><option>Review to write</option></select></label>
+          <label>Due date<input name="due" type="date" min="2020-01-01" max="2035-12-31"></label>
+          <label>What to send or do<input name="needed" maxlength="240"></label>
+          <label>With<input name="withWhom" maxlength="80" placeholder="You, journal, co-author"></label>
+          <button class="vk-btn" type="submit">Save paper</button>
+        </form>
+      </details>
+    </section>
+<section class="vk-card vk-card-wide" id="conf-card" data-embeddable>
+      <h2 class="vk-h">Conferences you're tracking</h2>
+      <p class="vk-sub">@@2@@Add each new deadline as you learn it; typing a conference name that's already listed updates that row. Only you can see these rows.</p>
+      <div class="vk-tablewrap">
+        <table class="vk-table" id="conf-table" data-source="conferences" data-row-key="id">
+          <thead><tr><th data-field="name">Conference</th><th data-field="role">Your role</th><th data-field="next">Next milestone</th><th data-field="due">Due</th><th>Days left</th><th></th></tr></thead>
+          <tbody data-draw="conf"></tbody>
+        </table>
+      </div>
+      <form class="vk-form" id="conf-form">
+        <label>Conference<input name="name" required maxlength="80" placeholder="@@8@@"></label>
+        <label>Your role<input name="role" maxlength="60" placeholder="Track Editor"></label>
+        <label>Next milestone<input name="next" maxlength="100" placeholder="Full paper submission"></label>
+        <label>Due date<input name="due" type="date" min="2020-01-01" max="2035-12-31"></label>
+        <button class="vk-btn" type="submit">Add or update</button>
+      </form>
+      <p class="vk-note" id="conf-unsaved" hidden>That row wasn’t saved. Try again.</p>
+    </section>
+<div class="vk-grid"><section class="vk-card vk-card-wide" id="up-research" data-embeddable>
+<h2 class="vk-h">Coming up in research</h2>
+<p class="vk-sub">Up to ten items from your calendar.</p>
+<div class="vk-list" id="upcoming-research" data-draw="upcoming" data-cat="Research" data-source="events done"></div><p class="vk-note vk-unsaved-tick" hidden>That tick wasn’t saved. Try again.</p>
+</section>
+</div>
+</section>
+<section class="vk-page" role="tabpanel" id="personal" aria-labelledby="tab-personal" hidden>
+<div class="vk-boards" id="board-personal" data-draw="board" data-cat="Personal,Interests" data-source="board"></div><p class="vk-note vk-unsaved-eng" hidden>That change wasn’t saved. Try again.</p>
+<section class="vk-card" id="up-personal" data-embeddable>
+<h2 class="vk-h">Coming up</h2>
+<p class="vk-sub">Personal items, and anything on your calendar that fits no other category.</p>
+<div class="vk-list" id="upcoming-personal" data-draw="upcoming" data-cat="Personal,Interests" data-source="events done"></div><p class="vk-note vk-unsaved-tick" hidden>That tick wasn’t saved. Try again.</p>
+</section>
+
+</section>
+
+  <div class="sky-foot"><span>Calendar and inbox last updated: <b data-draw="refreshed">—</b></span><button class="vk-btn vk-btn-ghost" type="button" id="refresh-now">Load latest</button></div>
+  <details id="notes"><summary>How Sky works</summary>
+    <p>Twice a day, around 6:15 am and 5:15 pm India time, Sky copies your Google Calendar and the headings of your @@21@@ inbox here, writes a new briefing and answers questions you left. The quotes change at 6 am and 5 pm. Between refreshes the page shows the last copy.</p>
+    <p>The question bar looks things up in what is saved on this page. If it can’t answer, leave the question for Sky. “Speak” uses your browser’s speech recognition, which in Chrome sends the audio to Google.</p>
+    <p>A calendar item gets its category from words in its title. To set it yourself, start the title with the category, for example “@@22@@: Faculty meeting” or “Personal: Dentist”. Titles with DEADLINE or TARGET count as deadlines. Papers were last checked against your mail on <span data-draw="journalChecked">—</span>.</p>
+  </details>
+</div>
