@@ -329,7 +329,7 @@
       const due = journals.filter((r) => r.due && r.due <= limit && ['Revision due', 'Review to write'].includes(r.stage)).sort((a, b) => a.due.localeCompare(b.due));
       return [{
         dueSoon: due.length,
-        active: journals.filter((r) => !['Published', 'Accepted'].includes(r.stage)).length,
+        active: journals.filter((r) => !['Published', 'Accepted', 'Review submitted'].includes(r.stage)).length,
         nextTitle: due[0] ? `${due[0].ref || due[0].title}, ${due[0].due}` : 'nothing dated',
       }];
     },
@@ -338,7 +338,7 @@
     title: 'Papers and reviews by stage',
     description: 'How many rows of the journal list are at each stage.',
     inputs: ['journals'],
-    fn: (journals) => ['Revision due', 'Review to write', 'New data needed', 'In preparation', 'Under review', 'Accepted', 'Published']
+    fn: (journals) => ['Revision due', 'Review to write', 'New data needed', 'In preparation', 'Under review', 'Accepted', 'Published', 'Review submitted']
       .map((stage) => ({ stage, papers: journals.filter((r) => r.stage === stage).length })).filter((r) => r.papers > 0),
   });
 
@@ -491,14 +491,14 @@
   dash.draw('paperdots', (el) => {
     if (!gate(el, ['journals'])) return;
     const rows = dash.data('journals').data, now = today();
-    const order = ['Revision due', 'Review to write', 'New data needed', 'In preparation', 'Under review', 'Accepted', 'Published'];
+    const order = ['Revision due', 'Review to write', 'New data needed', 'In preparation', 'Under review', 'Accepted', 'Published', 'Review submitted'];
     const list = mk('div', 'vk-dots'); el.replaceChildren(list); const tip = tooltip(el);
     order.map((s) => [s, rows.filter((r) => r.stage === s)]).filter((s) => s[1].length).forEach(([stage, rs]) => {
       const row = mk('div', 'vk-dotrow'); row.append(mk('span', 'vk-dotlab', stage));
       const box = mk('span', 'vk-dotbox'); box.setAttribute('role', 'img'); box.setAttribute('aria-label', `${stage}: ${rs.length}`);
       rs.slice().sort((a, b) => String(a.due || '9').localeCompare(String(b.due || '9'))).forEach((r) => {
         const soon = r.due && diff(now, r.due) <= 14;
-        const d = mk('i', 'vk-dot' + (soon ? ' vk-dot-soon' : '')); d.style.background = ['Accepted', 'Published'].includes(stage) ? 'var(--c-personal)' : stage === 'Under review' ? 'var(--cds-chart-muted)' : 'var(--c-research)';
+        const d = mk('i', 'vk-dot' + (soon ? ' vk-dot-soon' : '')); d.style.background = ['Accepted', 'Published', 'Review submitted'].includes(stage) ? 'var(--c-personal)' : stage === 'Under review' ? 'var(--cds-chart-muted)' : 'var(--c-research)';
         tipOn(d, tip, r.title, [r.journal, r.due ? `Due ${dayLabel(r.due)}` : '', r.latest]); box.append(d);
       });
       row.append(box, mk('b', '', rs.length)); list.append(row);
@@ -744,7 +744,7 @@
       const h = mk('header', 'vk-band-h'); h.style.background = deep(c); h.append(mk('b', '', c), mk('span', '', `${open.length} open`)); sec.append(h);
       const g = mk('div', 'vk-cards'); open.forEach((b) => g.append(card(b, raw.get(b.id)))); if (!open.length) g.append(mk('p', 'vk-empty', 'Nothing here yet.')); sec.append(g);
       if (c === 'Research' && all) {
-        const ps = dash.data('journals').data.filter((r) => !['Published', 'Accepted'].includes(r.stage)).sort((a, b) => String(a.due || '9').localeCompare(String(b.due || '9')) || a.stage.localeCompare(b.stage));
+        const ps = dash.data('journals').data.filter((r) => !['Published', 'Accepted', 'Review submitted'].includes(r.stage)).sort((a, b) => String(a.due || '9').localeCompare(String(b.due || '9')) || a.stage.localeCompare(b.stage));
         const w = mk('div', 'vk-papers'); w.append(mk('p', 'vk-day-h', `Papers and reviews in progress (${ps.length})`));
         ps.forEach((r) => { const l = mk('div', 'vk-paper'); l.append(mk('span', 'vk-chip', r.stage), mk('span', 'vk-t', r.title), mk('span', 'vk-m', r.due ? `due ${shortLabel(r.due)}` : '')); w.append(l); }); sec.append(w);
       }
@@ -797,14 +797,14 @@
   });
 
   // ---------- journals ----------
-  const STAGES = ['In preparation', 'Under review', 'Revision due', 'New data needed', 'Accepted', 'Published', 'Review to write'];
+  const STAGES = ['In preparation', 'Under review', 'Revision due', 'New data needed', 'Accepted', 'Published', 'Review to write', 'Review submitted'];
   const J_GROUPS = [
     ['Needs your action', (r) => ['Revision due', 'New data needed'].includes(r.stage) && r.kind !== 'helping'],
     ['Reviews you owe', (r) => r.stage === 'Review to write'],
     ['With the journal', (r) => r.stage === 'Under review' && r.kind !== 'helping'],
     ['In preparation', (r) => r.stage === 'In preparation' && r.kind !== 'helping'],
-    ['Co-authors submit; your authorship not confirmed in the mail', (r) => r.kind === 'helping' && !['Accepted', 'Published'].includes(r.stage)],
-    ['Accepted and published', (r) => ['Accepted', 'Published'].includes(r.stage)],
+    ['Co-authors submit; your authorship not confirmed in the mail', (r) => r.kind === 'helping' && !['Accepted', 'Published', 'Review submitted'].includes(r.stage)],
+    ['Finished: accepted, published and reviews sent', (r) => ['Accepted', 'Published', 'Review submitted'].includes(r.stage)],
   ];
   const J_FIELDS = ['title', 'journal', 'ref', 'stage', 'due', 'needed', 'withWhom', 'latest', 'kind', 'checked'];
   const plain = (r) => Object.fromEntries(J_FIELDS.map((k) => [k, r[k] == null ? '' : String(r[k])]));
