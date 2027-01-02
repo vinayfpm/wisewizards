@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MMC01: 2026 in Finance crossword</title>
+<meta name="claude:search" content="A playable year-end crossword on the finance news of 2026, made for a student finance club. Players type answers into a numbered grid, see each correct word turn green, race the clock and share their score. Also known as a business quiz, news crossword or finance puzzle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0a1130);--panel:light-dark(#fff,#111a42);--ink:light-dark(#121a3a,#e9edfb);--soft:light-dark(#5a6386,#a9b2d6);--line:light-dark(#d5dbec,#2a3566);--navy:#14208f;--blue:#0a5ca8;--green:#0e9a35;--lime:#72c614;--hard:light-dark(#b3123b,#ff6b8b);--void:light-dark(#1b2457,#04081c);--sq:light-dark(#fff,#e9edf8);--word:light-dark(#dbe8ff,#bcd0f7);--cur:#ffd84d;--ok:light-dark(#d4f3d9,#b5e8bf)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.05;margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--panel);min-height:44px;padding:0 14px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:linear-gradient(110deg,var(--navy),var(--blue) 55%,var(--green));color:#fff;padding:22px 0 18px}
+.club{font-weight:700;opacity:.85;font-size:14px}
+header h1{font-size:clamp(30px,5vw,48px);margin:6px 0 8px}
+.sub{max-width:70ch;opacity:.92;margin:0 0 14px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.bar label{display:grid;gap:2px;font-size:13px;font-weight:700}
+.bar input{min-height:44px;font-size:16px;border-radius:10px;border:0;padding:0 12px;width:min(220px,42vw);background:#fff;color:#121a3a}
+.stats{display:flex;gap:8px;margin-inline-start:auto;flex-wrap:wrap}
+.stat{background:rgba(255,255,255,.14);border-radius:12px;padding:6px 14px;min-width:92px}
+.stat b{display:block;font:800 24px/1.1 "Red Hat Display",sans-serif}
+.stat span{font-size:13px;opacity:.85}
+@media(max-width:600px){header{padding:14px 0 12px}header h1{font-size:27px;margin:4px 0 6px}.sub{font-size:14.5px;margin-bottom:8px}.bar{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bar input{width:100%}.stats{grid-column:1/-1;margin:0}.stat{flex:1;padding:4px 10px;min-width:0}.stat b{font-size:20px}}
+</style>
+<header>
+  <div class="wrap">
+    <div class="club">Money Matrix Club · IBS Jaipur · Crossword MMC01</div>
+    <h1>2026 in Finance: the year-end crossword</h1>
+    <p class="sub">Thirty clues on the year's money news, from Budget day to the biggest IPOs ever. If you read a newspaper regularly last year, most of these will come easily.</p>
+    <p class="sub"><b>One request: please don't use AI for this.</b> The point is to test and build your own knowledge. If you're stuck, search Google, read the story, and then answer.</p>
+    <div class="bar">
+      <label>Your name<input id="pname" autocomplete="name" placeholder="e.g. Riya Sharma"></label>
+      <label>Roll number<input id="proll" autocomplete="off" placeholder="e.g. 24MBA117"></label>
+      <div class="stats">
+        <div class="stat"><b id="solved">0</b><span>of 30 words</span></div>
+        <div class="stat"><b id="clock">0:00</b><span>time</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;padding-block:18px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.now{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px;margin-bottom:10px;box-shadow:0 6px 18px rgba(10,20,60,.08)}
+.now p{margin:0;flex:1;font-size:15px;line-height:1.35}
+.now .num{font-weight:800;font-family:"Red Hat Display",sans-serif}
+.now button{min-width:44px;padding:0}
+.board{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;align-items:center}
+.tools .hint{font-size:13px;color:var(--soft);margin-inline-start:auto}
+.scroller{overflow:auto;max-height:78vh;border-radius:10px;-webkit-overflow-scrolling:touch}
+#grid{--cs:30px;--gap:2px;display:grid;gap:var(--gap);width:max-content;margin:0 auto;padding:2px;background:var(--void);border-radius:8px;touch-action:manipulation}
+.cell{width:var(--cs);height:var(--cs);position:relative;background:var(--void)}
+.cell.on{background:var(--sq);cursor:pointer;color:#121a3a}
+.cell.on.w{background:var(--word)}
+.cell.on.ok{background:var(--ok)}
+.cell.on.cur{background:var(--cur)}
+.cell i{position:absolute;top:1px;left:1px;font:700 max(6.5px,calc(var(--cs)*.3))/1 "Red Hat Text",sans-serif;font-style:normal;color:#5a6386}
+.cell b{display:grid;place-items:center;height:100%;font:800 calc(var(--cs)*.56)/1 "Red Hat Display",sans-serif;padding-top:calc(var(--cs)*.08)}
+.touch main{padding-block:10px}.touch .wrap{padding:0 8px}.touch .board{padding:4px}.touch #grid{--gap:1px}.touch .now,.touch .tools .hint{display:none}
+.touch body{padding-bottom:270px}
+.pad{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--panel);border-top:1px solid var(--line);padding:8px 6px 10px;box-shadow:0 -8px 24px rgba(10,20,60,.14);display:none}
+.touch .pad.show{display:block}
+.pad .q{display:flex;gap:6px;align-items:flex-start;margin:0 2px 6px}
+.pad .q p{margin:0;flex:1;font-size:14px;line-height:1.3;max-height:5.3em;overflow:auto}
+.pad .q button{min-width:40px;min-height:40px;padding:0}
+.strip{display:flex;gap:3px;justify-content:center;margin:0 0 8px}
+.strip span{flex:0 1 32px;height:36px;display:grid;place-items:center;border:1.5px solid var(--line);border-radius:6px;font:800 19px "Red Hat Display",sans-serif;background:var(--sq);color:#121a3a}
+.strip span.at{background:var(--cur);border-color:#c99a00}
+.strip.ok span{background:var(--ok)}
+.kb{display:grid;gap:6px}.kb div{display:flex;gap:4px;justify-content:center}
+.kb button{flex:1 1 0;max-width:40px;min-height:46px;padding:0;border-radius:8px;border:0;font:700 17px "Red Hat Text",sans-serif;background:light-dark(#e3e8f5,#26306a);touch-action:manipulation}
+.kb button.wide{max-width:66px;flex-grow:1.7;font-size:15px}
+.kb button:active{background:var(--cur);color:#121a3a}
+#key{position:fixed;top:40%;left:-200px;width:20px;opacity:0;font-size:16px}
+</style>
+<main class="wrap">
+  <section>
+    <div class="now" id="now"><button id="prev" aria-label="Previous clue">‹</button><p id="cur">Tap any square to begin.</p><button id="next" aria-label="Next clue">›</button></div>
+    <div class="board">
+      <div class="tools">
+        <button id="zout" aria-label="Smaller grid">A−</button><button id="zin" aria-label="Larger grid">A+</button>
+        <button id="restart">Start over</button>
+        <span class="hint">Click a square twice to switch between across and down.</span>
+      </div>
+      <div class="scroller" id="scroller"><div id="grid" role="grid" aria-label="Crossword grid"></div></div>
+    </div>
+    <div id="confirm" hidden style="margin-top:10px;background:var(--panel);border:1px solid var(--hard);border-radius:12px;padding:12px">
+      <p style="margin:0 0 8px">Clear every letter and reset the clock?</p>
+      <button id="yes" style="border-color:var(--hard);color:var(--hard)">Yes, clear it</button> <button id="no">Keep playing</button>
+    </div>
+  </section>
+
+<style>
+.clues{display:grid;gap:14px;align-content:start}
+.list{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 12px 6px}
+.list h2{font-size:22px;margin:2px 4px 8px}
+.list ol{list-style:none;margin:0;padding:0}
+.list li button{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:6px;width:100%;text-align:start;border:0;border-radius:10px;background:none;padding:8px 6px;min-height:44px;line-height:1.35;font-size:15px}
+.list li button:hover,.list li.sel button{background:light-dark(#dbe8ff,#23407e)}
+.list li.done button{color:var(--soft)}
+.list li.done .n::after{content:" ✓";color:var(--green)}
+.list .n{font-weight:800;font-family:"Red Hat Display",sans-serif}
+</style>
+  <section class="clues" id="clues">
+    <div class="list"><h2>Across</h2><ol id="across"></ol></div>
+    <div class="list"><h2>Down</h2><ol id="down"></ol></div>
+  </section>
+</main>
+
+<style>
+.share{background:var(--navy);color:#fff;padding:26px 0 30px;margin-top:8px}
+.share h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:8px}
+.share p{max-width:70ch;margin:0 0 12px;opacity:.92}
+#msg{background:rgba(255,255,255,.1);border-radius:12px;padding:12px 14px;white-space:pre-wrap;font-size:15px;max-width:640px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.acts a,.acts button{display:inline-grid;place-items:center;min-height:44px;padding:0 18px;border-radius:10px;font-weight:700;text-decoration:none}
+.acts a{background:var(--lime);color:#0a1a05}
+.acts button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
+.fine{font-size:13px;opacity:.75;margin-top:16px}
+</style>
+<section class="share">
+  <div class="wrap">
+    <h2 id="sharehead">Post your score to the club group</h2>
+    <p>Your score counts toward the Money Matrix league. Send it when you finish, or whenever you decide to stop. The fastest full grid wins.</p>
+    <div id="msg"></div>
+    <div class="acts"><a id="wa" href="#" target="_blank" rel="noopener">Share on WhatsApp</a><button id="copy">Copy text</button><span id="copied" role="status" style="align-self:center"></span></div>
+    <p class="fine">Clues cover events of 2026 and were checked against published reports. A word turns green only when every letter is right. Your progress stays in this browser on this device.</p>
+  </div>
+</section>
+
+<div class="pad" id="pad" aria-label="Crossword keyboard">
+  <div class="q"><button id="pprev" aria-label="Previous clue">‹</button><p id="pq"></p><button id="pnext" aria-label="Next clue">›</button></div>
+  <div class="strip" id="strip"></div>
+  <div class="kb" id="kb"></div>
+</div>
+<input id="key" type="text" inputmode="text" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Type letters">
+
+<script>
+{
+const D={"rows": 20, "cols": 20, "mask": ["00001111110000001001", "00000100000001001111", "00100100001111111001", "01111111000001001001", "10100100101111101000", "10111100101001000000", "10100000101111100000", "10100000101001000100", "10101001111111100100", "10101010101000100100", "10101010101000100100", "11111111111100111110", "10001000001000100100", "10111111111101111110", "00001000000100100100", "00111111110111100000", "00101000000100100000", "00100011111110000000", "11111000000100000000", "00100000000000000000"], "words": [{"id": "1A", "n": 1, "d": "A", "r": 0, "c": 4, "len": 6, "clue": "Musk's company behind the largest IPO in history, listed on 12 June", "en": "6", "h": "6f4a726c6f6c4"}, {"id": "2D", "n": 2, "d": "D", "r": 0, "c": 5, "len": 6, "clue": "Fed chair whose term ended in May; he stayed on the Fed Board as a governor", "en": "6", "h": "120ac9de7fa762"}, {"id": "3D", "n": 3, "d": "D", "r": 0, "c": 16, "len": 5, "clue": "Global crude benchmark that briefly touched $126 a barrel on 30 April", "en": "5", "h": "136aefb3b321f0"}, {"id": "4D", "n": 4, "d": "D", "r": 0, "c": 19, "len": 4, "clue": "Metal that hit a record above $5,000 an ounce in January, then gave back the year's gains", "en": "4", "h": "31e7531ea27f4"}, {"id": "5D", "n": 5, "d": "D", "r": 1, "c": 13, "len": 8, "clue": "India moved this to 2022-23 for GDP and to 2024 for CPI", "en": "4,4", "h": "6c1ff04470d93"}, {"id": "6A", "n": 6, "d": "A", "r": 1, "c": 16, "len": 4, "clue": "RBI raised this policy rate by 50 bps to 6% in December", "en": "4", "h": "1e2750172a7f7c"}, {"id": "7D", "n": 7, "d": "D", "r": 2, "c": 2, "len": 10, "clue": "The Finance Minister called Budget 2026-27 a '___-driven' Budget", "en": "4,6", "h": "8f1eb55d61f36"}, {"id": "8A", "n": 8, "d": "A", "r": 2, "c": 10, "len": 7, "clue": "Crypto exchange hit by a theft of about $6.3 billion on 29 October, the biggest crypto heist ever", "en": "7", "h": "42876da535b0f"}, {"id": "9A", "n": 9, "d": "A", "r": 3, "c": 1, "len": 7, "clue": "'Oracle of Omaha' who gave up Berkshire Hathaway's chair in September, aged 96", "en": "7", "h": "14004b59db7b7f"}, {"id": "10D", "n": 10, "d": "D", "r": 4, "c": 0, "len": 10, "clue": "The RBI's stance in December: '___ tightening'", "en": "10", "h": "1258c4e95a8c6"}, {"id": "11D", "n": 11, "d": "D", "r": 4, "c": 8, "len": 8, "clue": "Budget 2026-27 was the first prepared at ___ Bhawan", "en": "8", "h": "11dadc909c55ba"}, {"id": "12A", "n": 12, "d": "A", "r": 4, "c": 10, "len": 5, "clue": "Prize in economic sciences won by Robert Hall and Michael Woodford in October", "en": "5", "h": "545eb963b65ee"}, {"id": "12D", "n": 12, "d": "D", "r": 4, "c": 10, "len": 10, "clue": "Country whose state-backed hackers were blamed for the Binance heist", "en": "5,5", "h": "9654b600ddbcc"}, {"id": "13A", "n": 13, "d": "A", "r": 5, "c": 2, "len": 4, "clue": "Greg ___, Berkshire Hathaway's CEO from 1 January 2026", "en": "4", "h": "406a39f5ebead"}, {"id": "14A", "n": 14, "d": "A", "r": 6, "c": 10, "len": 5, "clue": "Asia's worst-performing currency of 2026; it slid past 96 to the dollar", "en": "5", "h": "139ec4ee09fdaa"}, {"id": "15D", "n": 15, "d": "D", "r": 7, "c": 17, "len": 8, "clue": "Buffett's new title at Berkshire: chairman ___", "en": "8", "h": "1ed68914e20ebe"}, {"id": "16D", "n": 16, "d": "D", "r": 8, "c": 4, "len": 9, "clue": "Retail ___ hit 6.17% in November, above the RBI's 6% upper limit", "en": "9", "h": "1d920101dd3ccd"}, {"id": "17A", "n": 17, "d": "A", "r": 8, "c": 7, "len": 8, "clue": "Sanjay ___, RBI Governor who chaired the December policy meeting", "en": "8", "h": "11c28a55a3c31d"}, {"id": "18D", "n": 18, "d": "D", "r": 8, "c": 14, "len": 9, "clue": "AI company that listed on Nasdaq on 19 November under the ticker ANT", "en": "9", "h": "1eeac1139d407c"}, {"id": "19D", "n": 19, "d": "D", "r": 9, "c": 6, "len": 3, "clue": "Reliance's digital arm (___ Platforms) that listed on 28 October", "en": "3", "h": "16e36eaa4c98e3"}, {"id": "20A", "n": 20, "d": "A", "r": 11, "c": 0, "len": 12, "clue": "SpaceX's listing was reported to make Musk the world's first one", "en": "12", "h": "11535242c7e058"}, {"id": "21A", "n": 21, "d": "A", "r": 11, "c": 14, "len": 5, "clue": "SK ___, memory chipmaker that drove Korea's rally along with Samsung", "en": "5", "h": "1d4c9389965c4d"}, {"id": "22A", "n": 22, "d": "A", "r": 13, "c": 2, "len": 10, "clue": "Finance Minister who presented a record ninth consecutive Union Budget on 1 February", "en": "10", "h": "1ce50354c6c599"}, {"id": "23D", "n": 23, "d": "D", "r": 13, "c": 11, "len": 6, "clue": "Exchange chosen by both SpaceX and Anthropic for their listings", "en": "6", "h": "1d7662048fea66"}, {"id": "24A", "n": 24, "d": "A", "r": 13, "c": 13, "len": 6, "clue": "Strait whose near-closure during the Iran war caused the biggest oil supply shock on record", "en": "6", "h": "cd67213df17b1"}, {"id": "25A", "n": 25, "d": "A", "r": 15, "c": 2, "len": 8, "clue": "Michael ___, co-winner of the 2026 economics Nobel", "en": "8", "h": "fb9a92561e0bf"}, {"id": "25D", "n": 25, "d": "D", "r": 15, "c": 2, "len": 5, "clue": "Kevin ___, sworn in as chair of the US Federal Reserve on 22 May", "en": "5", "h": "492054b1e35ad"}, {"id": "26A", "n": 26, "d": "A", "r": 15, "c": 11, "len": 4, "clue": "Market regulator chaired by Tuhin Kanta Pandey", "en": "4", "h": "192208e256275b"}, {"id": "27A", "n": 27, "d": "A", "r": 17, "c": 6, "len": 7, "clue": "Under the Income-tax Act 2025, this single term replaced 'previous year' and 'assessment year'", "en": "3,4", "h": "f8316335d687a"}, {"id": "28A", "n": 28, "d": "A", "r": 18, "c": 0, "len": 5, "clue": "South Korean index that topped 9,000 for the first time on 18 June", "en": "5", "h": "f25d75a5dcacd"}]};
+const $=i=>document.getElementById(i);
+const grid=$('grid'),inp=$('key'),R=D.rows,C=D.cols,KEY='mmc-xw-mmc01';
+const isOpen=(r,c)=>r>=0&&c>=0&&r<R&&c<C&&D.mask[r][c]==='1';
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const cyrb=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const k=s.charCodeAt(i);a=Math.imul(a^k,2654435761);b=Math.imul(b^k,1597334677)}a=Math.imul(a^(a>>>16),2246822507);a^=Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507);b^=Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(16)};
+
+D.words.forEach(w=>{w.cells=[];for(let i=0;i<w.len;i++)w.cells.push(w.d==='A'?w.r+','+(w.c+i):(w.r+i)+','+w.c)});
+const order=[...D.words.filter(w=>w.d==='A'),...D.words.filter(w=>w.d==='D')];
+const at={};D.words.forEach(w=>w.cells.forEach(k=>{(at[k]??={})[w.d]=w}));
+const nums={};D.words.forEach(w=>nums[w.r+','+w.c]=w.n);
+
+const touch=matchMedia('(pointer:coarse)').matches;if(touch)document.documentElement.classList.add('touch');
+let S={L:{},name:'',roll:'',sec:0,done:false};
+let sel=null,ok=new Set(),cellEl={};
+
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+window.claude?.hot?.snapshot?.(()=>S);
+
+function build(){
+  let h='';
+  for(let r=0;r<R;r++)for(let c=0;c<C;c++){
+    const k=r+','+c;
+    h+=isOpen(r,c)?`<div class="cell on" role="gridcell" data-k="${k}">${nums[k]?`<i>${nums[k]}</i>`:''}<b></b></div>`:'<div class="cell"></div>';
+  }
+  grid.style.gridTemplateColumns=`repeat(${C},var(--cs))`;grid.innerHTML=h;
+  grid.querySelectorAll('.on').forEach(e=>cellEl[e.dataset.k]=e);
+  const li=w=>`<li data-id="${w.id}"><button><span class="n">${w.n}</span><span>${esc(w.clue)} (${esc(w.en)})</span></button></li>`;
+  $('across').innerHTML=order.filter(w=>w.d==='A').map(li).join('');
+  $('down').innerHTML=order.filter(w=>w.d==='D').map(li).join('');
+}
+
+function word(){return sel&&at[sel.k]?.[sel.d]}
+function paint(){
+  const w=word();
+  for(const k in cellEl){const e=cellEl[k];e.classList.toggle('cur',!!sel&&k===sel.k);e.classList.toggle('w',!!w&&w.cells.includes(k));e.classList.toggle('ok',[at[k].A,at[k].D].some(x=>x&&ok.has(x.id)));e.lastChild.textContent=S.L[k]||''}
+  document.querySelectorAll('.list li').forEach(l=>{l.classList.toggle('sel',!!w&&l.dataset.id===w.id);l.classList.toggle('done',ok.has(l.dataset.id))});
+  $('cur').innerHTML=w?`<span class="num">${w.n} ${w.d==='A'?'Across':'Down'}</span><br>${esc(w.clue)} (${esc(w.en)})`:'Tap any square to begin.';
+  const pad=$('pad');pad.classList.toggle('show',!!w);
+  if(w){$('pq').innerHTML=`<b>${w.n} ${w.d==='A'?'Across':'Down'}</b> · ${esc(w.clue)} (${esc(w.en)})`;
+    const st=$('strip');st.classList.toggle('ok',ok.has(w.id));st.innerHTML=w.cells.map(k=>`<span data-k="${k}" class="${k===sel.k?'at':''}">${esc(S.L[k]||'')}</span>`).join('')}
+  const pts=ok.size;$('solved').textContent=ok.size;$('clock').textContent=fmt(S.sec);
+  share(pts);
+}
+function check(){ok=new Set(D.words.filter(w=>{const s=w.cells.map(k=>S.L[k]||'').join('');return s.length===w.len&&cyrb('mmc01|'+w.id+'|'+s)===w.h}).map(w=>w.id));if(ok.size===D.words.length&&!S.done){S.done=true;$('sharehead').textContent='Full grid! Post your time to the club group'}}
+
+function pick(k,d){const a=at[k];if(!a)return;if(!a[d])d=a.A?'A':'D';sel={k,d};paint();if(!touch){cellEl[k].scrollIntoView({block:'nearest',inline:'nearest'});inp.focus({preventScroll:true})}}
+function goWord(w,first=true){const k=first?(w.cells.find(k=>!S.L[k])||w.cells[0]):w.cells[0];pick(k,w.d)}
+function step(n){const w=word();if(!w)return goWord(order[0]);const i=order.indexOf(w);goWord(order[(i+n+order.length)%order.length])}
+function move(dr,dc){if(!sel)return;let[r,c]=sel.k.split(',').map(Number);do{r+=dr;c+=dc}while(r>=0&&c>=0&&r<R&&c<C&&!isOpen(r,c));if(isOpen(r,c))pick(r+','+c,dr?'D':'A')}
+function put(ch){const w=word();if(!w)return;S.L[sel.k]=ch;check();const i=w.cells.indexOf(sel.k);if(i<w.len-1)sel={k:w.cells[i+1],d:w.d};save();paint();if(!touch)cellEl[sel.k].scrollIntoView({block:'nearest',inline:'nearest'})}
+function del(){const w=word();if(!w)return;if(S.L[sel.k])delete S.L[sel.k];else{const i=w.cells.indexOf(sel.k);if(i>0){sel={k:w.cells[i-1],d:w.d};delete S.L[sel.k]}}check();save();paint()}
+
+const fmt=s=>{const h=Math.floor(s/3600),m=Math.floor(s/60)%60,x=String(s%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${x}`:`${m}:${x}`};
+function share(pts){
+  const who=[S.name.trim()||'Your name',S.roll.trim()&&`(${S.roll.trim()})`].filter(Boolean).join(' ');
+  const t=`Money Matrix Club · Crossword MMC01 (2026 in Finance)\n${who}: ${ok.size}/30 words, time ${fmt(S.sec)}${S.done?' · full grid':''}`;
+  $('msg').textContent=t;$('wa').href='https://wa.me/?text='+encodeURIComponent(t);
+}
+
+function start(data){
+  try{const s=(data&&data.L)?data:JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.L)S=Object.assign(S,s)}catch(e){}
+  build();$('pname').value=S.name;$('proll').value=S.roll;check();paint();
+
+  grid.addEventListener('click',e=>{const c=e.target.closest('.on');if(!c)return;const k=c.dataset.k;pick(k,sel&&sel.k===k?(sel.d==='A'?'D':'A'):(sel?.d||'A'))});
+  $('clues').addEventListener('click',e=>{const l=e.target.closest('li');if(l)goWord(D.words.find(w=>w.id===l.dataset.id));});
+  $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('pprev').onclick=()=>step(-1);$('pnext').onclick=()=>step(1);
+  $('kb').innerHTML=['QWERTYUIOP','ASDFGHJKL','ZXCVBNM'].map((r,i)=>'<div>'+[...r].map(c=>`<button data-c="${c}">${c}</button>`).join('')+(i===2?'<button class="wide" data-c="del" aria-label="Delete">⌫</button>':'')+'</div>').join('');
+  $('kb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.dataset.c==='del'?del():put(b.dataset.c)});
+  $('strip').addEventListener('click',e=>{const sp=e.target.closest('span');const w=word();if(sp&&w)pick(sp.dataset.k,w.d)});
+  let cs=30;const z=d=>{cs=Math.max(14,Math.min(44,cs+d));grid.style.setProperty('--cs',cs+'px')};
+  const fit=()=>{const g=touch&&innerWidth<700?1:2,w=$('scroller').clientWidth-4-(C-1)*g;cs=Math.max(14,Math.min(40,Math.floor(w/C)));z(0)};fit();addEventListener('orientationchange',()=>setTimeout(fit,300));$('zout').onclick=()=>z(-3);$('zin').onclick=()=>z(3);
+  $('restart').onclick=()=>$('confirm').hidden=false;$('no').onclick=()=>$('confirm').hidden=true;
+  $('yes').onclick=()=>{S.L={};S.sec=0;S.done=false;$('confirm').hidden=true;$('sharehead').textContent='Post your score to the club group';check();save();paint()};
+  $('pname').oninput=e=>{S.name=e.target.value;save();paint()};$('proll').oninput=e=>{S.roll=e.target.value;save();paint()};
+
+  inp.addEventListener('keydown',e=>{
+    const k=e.key;
+    if(/^[a-z]$/i.test(k)&&!e.ctrlKey&&!e.metaKey){e.preventDefault();put(k.toUpperCase())}
+    else if(k==='Backspace'||k==='Delete'){e.preventDefault();del()}
+    else if(k==='Tab'||k==='Enter'){e.preventDefault();step(e.shiftKey?-1:1)}
+    else if(k==='ArrowRight')(e.preventDefault(),move(0,1));else if(k==='ArrowLeft')(e.preventDefault(),move(0,-1));
+    else if(k==='ArrowDown')(e.preventDefault(),move(1,0));else if(k==='ArrowUp')(e.preventDefault(),move(-1,0));
+  });
+  inp.addEventListener('input',e=>{if(e.inputType&&e.inputType.startsWith('delete'))del();else{const m=(inp.value.match(/[a-z]/gi)||[]);m.forEach(ch=>put(ch.toUpperCase()))}inp.value=''});
+
+  setInterval(()=>{if(document.visibilityState==='visible'&&!S.done&&Object.keys(S.L).length){S.sec++;$('clock').textContent=fmt(S.sec);if(S.sec%5===0)save();share(ok.size)}},1000);
+
+  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').textContent);$('copied').textContent='Copied'}catch(e){$('copied').textContent='Select the text above and copy it'}};
+}
+const hot=window.claude?.hot;hot?.ready?hot.ready(start):start(hot?.data??null);
+}
+</script>
+</body>
+</html>
